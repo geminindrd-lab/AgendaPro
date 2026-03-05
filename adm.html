@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Painel Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>Painel AgendaPro</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Agendamentos</h2>
+
+<ul id="lista"></ul>
+
+</div>
+
+</div>
+
+<script>
+
+let dados = JSON.parse(localStorage.getItem("agenda")) || []
+
+let lista = document.getElementById("lista")
+
+dados.forEach(cliente => {
+
+let item = document.createElement("li")
+
+item.innerText = cliente.nome + " - " + cliente.horario + " - " + cliente.whatsapp
+
+lista.appendChild(item)
+
+})
+
+</script>
+
+</body>
+</html>
